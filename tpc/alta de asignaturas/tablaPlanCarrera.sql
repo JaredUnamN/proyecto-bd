@@ -1,0 +1,18 @@
+-- ------------------------ TRIGGER PROCEDURE PARA ALTA DE ASIGNATURAS
+
+CREATE TABLE IF NOT EXISTS tPlanCarrera (
+  idPlan INT AUTO_INCREMENT PRIMARY KEY,
+  idCarrera INT NOT NULL,
+  idAsignatura INT NOT NULL,
+  idSemestre INT NOT NULL,
+  fechaRegistro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  UNIQUE (idCarrera, idAsignatura, idSemestre),
+
+  FOREIGN KEY (idCarrera) REFERENCES tCarrera(idCarrera)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  FOREIGN KEY (idAsignatura) REFERENCES tAsignatura(idAsignatura)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  FOREIGN KEY (idSemestre) REFERENCES tSemestre(idSemestre)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+);
